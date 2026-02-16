@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenVolt Energy Solutions | Global Renewable Energy</title>
+    <meta name="description" content="GreenVolt Energy Solutions - Global leader in solar and renewable energy projects.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#064e3b', // Deep Forest Green
+                        accent: '#eab308', // Solar Yellow
+                        secondary: '#1f2937', // Dark Slate
+                        light: '#f3f4f6', // Light Gray
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                        'hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles for Hero background */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+        }
+        
+        /* Smooth transitions */
+        .card-hover {
+            transition: all 0.3s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Mobile menu slide-in animation */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #042f2e;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="scrollToTop()">
+                    <i class="fa-solid fa-solar-panel text-primary text-3xl mr-2"></i>
+                    <span class="font-heading font-bold text-2xl text-primary">GreenVolt<span class="text-accent">.</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#hero" class="text-gray-600 hover:text-primary font-medium transition duration-150">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-primary font-medium transition duration-150">About Us</a>
+                    <a href="#services" class="text-gray-600 hover:text-primary font-medium transition duration-150">Services</a>
+                    <a href="#projects" class="text-gray-600 hover:text-primary font-medium transition duration-150">Projects</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-primary hover:bg-green-800 text-white font-semibold rounded-md shadow-md transition duration-300 transform hover:scale-105">
+                        Get a Quote
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-50 p-6 md:hidden flex flex-col space-y-6">
+            <div class="flex justify-end">
+                <button id="close-menu-btn" class="text-gray-500 hover:text-primary focus:outline-none">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <a href="#hero" class="text-lg font-medium text-gray-800 hover:text-primary border-b pb-2 mobile-link">Home</a>
+            <a href="#about" class="text-lg font-medium text-gray-800 hover:text-primary border-b pb-2 mobile-link">About Us</a>
+            <a href="#services" class="text-lg font-medium text-gray-800 hover:text-primary border-b pb-2 mobile-link">Services</a>
+            <a href="#projects" class="text-lg font-medium text-gray-800 hover:text-primary border-b pb-2 mobile-link">Projects</a>
+            <a href="#contact" class="text-lg font-medium text-primary font-bold mobile-link">Contact Us</a>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="menu-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg h-screen flex items-center justify-center text-center px-4 relative">
+        <div class="max-w-4xl mx-auto z-10 animate-fade-in-up">
+            <span class="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent font-bold text-sm mb-4 border border-accent/40 backdrop-blur-sm uppercase tracking-wider">
+                Leading Global Renewable Energy
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
+                Powering a <span class="text-accent">Sustainable Future</span> with Solar Energy
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
+                GreenVolt Energy Solutions delivers clean, cost-effective, and reliable solar solutions for commercial, industrial, and utility-scale projects worldwide.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="px-8 py-4 bg-accent hover:bg-yellow-500 text-gray-900 font-bold rounded-md shadow-lg transition duration-300 text-lg transform hover:-translate-y-1">
+                    Start Your Solar Journey
+                </a>
+                <a href="#services" class="px-8 py-4 bg-transparent border-2 border-white hover:bg-white hover:text-primary text-white font-bold rounded-md transition duration-300 text-lg">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+            <a href="#about" class="text-white opacity-70 hover:opacity-100 transition duration-300">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="bg-primary text-white py-8 relative z-20 -mt-2 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-green-800">
+                <div>
+                    <div class="text-3xl md:text-4xl font-heading font-bold text-accent counter" data-target="800">800+</div>
+                    <div class="text-sm md:text-base opacity-80 mt-1">MW Projects Delivered</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-heading font-bold text-accent">15+</div>
+                    <div class="text-sm md:text-base opacity-80 mt-1">Countries Served</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-heading font-bold text-accent">98%</div>
+                    <div class="text-sm md:text-base opacity-80 mt-1">Client Satisfaction</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-heading font-bold text-accent">24/7</div>
+                    <div class="text-sm md:text-base opacity-80 mt-1">Support & Monitoring</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <!-- Image Content -->
+                <div class="relative mb-12 lg:mb-0 group">
+                    <div class="absolute inset-0 bg-accent rounded-lg transform translate-x-3 translate-y-3 transition-transform group-hover:translate-x-4 group-hover:translate-y-4"></div>
+                    <img class="relative rounded-lg shadow-xl w-full object-cover h-[400px] lg:h-[500px]" 
+                         src="https://images.unsplash.com/photo-1548613053-220e75375759?auto=format&fit=crop&q=80&w=800" 
+                         alt="GreenVolt Team on Solar Site">
+                    <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-sm p-4 rounded shadow-lg border-l-4 border-primary">
+                        <p class="text-sm font-semibold text-primary">Est. 2010</p>
+                        <p class="text-gray-800 font-bold">Over a decade of excellence in renewable energy.</p>
+                    </div>
+                </div>
+                
+                <!-- Text Content -->
+                <div>
+                    <span class="text-accent font-bold tracking-wider uppercase text-sm mb-2 block">Who We Are</span>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-6">Global Leaders in Solar Innovation</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        GreenVolt Energy Solutions is a global renewable energy company dedicated to delivering innovative solar power solutions. With operations in multiple countries and a team experienced in managing over 800 MW of solar projects, we empower businesses to reduce energy costs and adopt sustainable practices.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Our expertise spans engineering, procurement, installation, and maintenance of solar systems, ensuring projects are delivered efficiently, reliably, and responsibly.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-green-100 p-3 rounded-full text-primary">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">Our Mission</h4>
+                                <p class="text-sm text-gray-600 mt-1">Providing cost-effective, high-quality solar solutions driving environmental benefits.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-yellow-100 p-3 rounded-full text-yellow-700">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">Our Vision</h4>
+                                <p class="text-sm text-gray-600 mt-1">To be a trusted global leader enabling sustainable growth through solar tech.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#projects" class="text-primary font-bold hover:text-accent transition duration-300 flex items-center group">
+                        View Our Projects <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-accent font-bold tracking-wider uppercase text-sm">Our Expertise</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mt-2">Comprehensive Solar Services</h2>
+                <p class="text-gray-600 mt-4">From initial consultation to lifelong maintenance, we provide end-to-end solutions tailored to your energy needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-xl shadow-soft hover:shadow-hover card-hover p-8 border-t-4 border-transparent hover:border-accent group">
+                    <div class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">System Design & Engineering</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Custom solutions designed by expert engineers for maximum efficiency, safety, and long-term performance optimization.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white rounded-xl shadow-soft hover:shadow-hover card-hover p-8 border-t-4 border-transparent hover:border-accent group">
+                    <div class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Commercial & Industrial</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Reliable, high-capacity solar systems tailored specifically to business operations and industrial manufacturing needs.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white rounded-xl shadow-soft hover:shadow-hover card-hover p-8 border-t-4 border-transparent hover:border-accent group">
+                    <div class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Utility-Scale Projects</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Large-scale grid-connected projects delivered on time with cutting-edge technology and massive infrastructure capabilities.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-white rounded-xl shadow-soft hover:shadow-hover card-hover p-8 border-t-4 border-transparent hover:border-accent group">
+                    <div class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Audits & Feasibility</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Detailed energy analysis and site surveys to determine viability, ROI projections, and optimize system design.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-white rounded-xl shadow-soft hover:shadow-hover card-hover p-8 border-t-4 border-transparent hover:border-accent group">
+                    <div class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Operations & Maintenance</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Comprehensive O&M services including 24/7 monitoring, cleaning, and preventative maintenance for consistent yield.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-white rounded-xl shadow-soft hover:shadow-hover card-hover p-8 border-t-4 border-transparent hover:border-accent group">
+                    <div class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Flexible Financing</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Affordable PPA and leasing options to help clients invest in renewable energy easily without heavy upfront capital.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-primary relative overflow-hidden">
+        <!-- Abstract background pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
+            </svg>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">Why Partner with GreenVolt?</h2>
+                    <p class="text-gray-200 mb-8 text-lg">We combine technical excellence with a commitment to sustainability, ensuring your transition to solar is seamless and profitable.</p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-accent text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Experienced Global Team</h4>
+                                <p class="text-gray-300 text-sm">Proven track record across multiple continents.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-accent text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Innovative Technology</h4>
+                                <p class="text-gray-300 text-sm">Utilizing Tier-1 PV modules and smart inverters.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-accent text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Cost-Effective & Scalable</h4>
+                                <p class="text-gray-300 text-sm">Solutions designed to grow with your business needs.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-accent text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Safety & Quality First</h4>
+                                <p class="text-gray-300 text-sm">ISO certified processes and rigorous safety standards.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="mt-12 lg:mt-0 relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?auto=format&fit=crop&q=80&w=600" alt="Solar Tech" class="rounded-lg shadow-lg transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&q=80&w=600" alt="Solar Installation" class="rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects / Gallery -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-accent font-bold tracking-wider uppercase text-sm">Our Portfolio</span>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mt-2">Recent Success Stories</h2>
+                    <p class="text-gray-600 mt-4">Our team has successfully completed projects across multiple countries, delivering solar solutions that reduce energy costs and environmental impact.</p>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <a href="#contact" class="text-primary font-bold hover:underline">View All Projects <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64">
+                    <img src="https://images.unsplash.com/photo-1566093097221-ac2335b09e70?auto=format&fit=crop&q=80&w=800" alt="Utility Scale Solar" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-xs font-bold uppercase mb-1">Utility Scale</span>
+                        <h3 class="text-white font-bold text-xl">50MW Solar Farm</h3>
+                        <p class="text-gray-300 text-sm">Arizona, USA</p>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64">
+                    <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&q=80&w=800" alt="Industrial Rooftop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-xs font-bold uppercase mb-1">Industrial</span>
+                        <h3 class="text-white font-bold text-xl">Factory Rooftop Array</h3>
+                        <p class="text-gray-300 text-sm">Germany</p>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-64">
+                    <img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6f?auto=format&fit=crop&q=80&w=800" alt="Commercial Carport" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-xs font-bold uppercase mb-1">Commercial</span>
+                        <h3 class="text-white font-bold text-xl">Corporate Carport System</h3>
+                        <p class="text-gray-300 text-sm">Sydney, Australia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white rounded-2xl shadow-xl overflow-hidden">
+                <!-- Contact Info -->
+                <div class="bg-primary p-10 text-white flex flex-col justify-between relative overflow-hidden">
+                    <!-- Decor Circle -->
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-green-800 rounded-full opacity-50"></div>
+                    
+                    <div class="relative z-10">
+                        <h2 class="text-3xl font-heading font-bold mb-6">Start Your Solar Journey Today</h2>
+                        <p class="text-gray-200 mb-8">Have questions or ready to go solar? Our team of experts is ready to assist you with a free consultation and feasibility study.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center group">
+                                <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center mr-4 group-hover:bg-accent group-hover:text-gray-900 transition-colors">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-300">Call Us</p>
+                                    <p class="font-bold text-lg">+123-456-7890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center group">
+                                <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center mr-4 group-hover:bg-accent group-hover:text-gray-900 transition-colors">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-300">WhatsApp</p>
+                                    <p class="font-bold text-lg">+123-456-7890</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center group">
+                                <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center mr-4 group-hover:bg-accent group-hover:text-gray-900 transition-colors">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-300">Email Us</p>
+                                    <p class="font-bold text-lg">info@greenvoltenergy.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 relative z-10">
+                        <p class="font-semibold mb-4">Follow Us:</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-accent hover:text-gray-900 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-accent hover:text-gray-900 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-accent hover:text-gray-900 transition-colors"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="p-10">
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Send us a message</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" placeholder="John Doe">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" placeholder="john@company.com">
+                            </div>
+                            
+                            <div>
+                                <label for="projectType" class="block text-sm font-medium text-gray-700 mb-1">Project Type</label>
+                                <select id="projectType" name="projectType" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition bg-white">
+                                    <option value="" disabled selected>Select an option</option>
+                                    <option value="Commercial Installation">Commercial Installation</option>
+                                    <option value="Industrial Solar">Industrial Solar</option>
+                                    <option value="Utility Scale Project">Utility Scale Project</option>
+                                    <option value="Maintenance / Audit">Maintenance / Audit</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" placeholder="Tell us about your project requirements..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-green-800 text-white font-bold py-4 rounded-md shadow-md transition duration-300 transform hover:-translate-y-1">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-solar-panel text-accent text-2xl mr-2"></i>
+                        <span class="font-heading font-bold text-xl">GreenVolt<span class="text-accent">.</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        A trusted global leader in renewable energy, enabling businesses and communities to achieve sustainable growth through innovative solar technology.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#hero" class="hover:text-accent transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-accent transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-accent transition">Services</a></li>
+                        <li><a href="#projects" class="hover:text-accent transition">Projects</a></li>
+                        <li><a href="#contact" class="hover:text-accent transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services Footer -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-white">Services</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>System Design</li>
+                        <li>Commercial Solar</li>
+                        <li>Utility Projects</li>
+                        <li>Energy Audits</li>
+                        <li>O&M Services</li>
+                    </ul>
+                </div>
+                
+                <!-- Legal / Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-white">Stay Updated</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for industry insights.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email" class="bg-gray-800 text-white px-4 py-2 rounded-l-md outline-none w-full border border-gray-700 focus:border-accent">
+                        <button class="bg-accent text-gray-900 px-4 py-2 rounded-r-md hover:bg-yellow-500 transition font-bold">GO</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm text-center md:text-left">© 2026 GreenVolt Energy Solutions. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-gray-500 text-sm">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-sm');
+                navbar.classList.remove('bg-white');
+            } else {
+                navbar.classList.add('bg-white');
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-sm');
+            }
+        });
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('menu-overlay');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const links = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            menu.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        btn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        // Close menu when a link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Form Submission Simulation
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            // Loading State
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            // Simulate API call
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check mr-2"></i> Message Sent!';
+                btn.classList.remove('bg-primary', 'hover:bg-green-800');
+                btn.classList.add('bg-green-600', 'hover:bg-green-600');
+                
+                // Reset form
+                form.reset();
+                
+                // Reset button after delay
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-75', 'cursor-not-allowed', 'bg-green-600', 'hover:bg-green-600');
+                    btn.classList.add('bg-primary', 'hover:bg-green-800');
+                    alert("Thank you! Your message has been sent to our solar experts.");
+                }, 3000);
+            }, 1500);
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
